@@ -208,7 +208,7 @@ p{margin:0}
 .price-h+.plans-3{margin-top:34px}
 .plans-3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
 .plans-5{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.plans-5 .plan{padding:26px 18px 20px}.plans-5 .plan h3{font-size:20px}.plans-5 .yen b{font-size:36px}
+.plans-5 .plan{padding:26px 18px 20px}.plans-5 .plan h3{font-size:20px}.plans-5 .yen b{font-size:36px}.plans-5 .yen .tax{display:block;margin:6px 0 0;min-height:0}
 .plans-5 .plan-for{font-size:12.5px;padding:11px 12px}.plans-5 .plan .btn{white-space:nowrap;padding-left:8px;padding-right:8px;font-size:14px;letter-spacing:.02em}
 .plan-soon{border-style:dashed;background:rgba(255,255,255,.03)}
 .soon-yen{display:inline-block;width:fit-content;margin-top:14px;font-family:var(--f-head);font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--navy);background:#7FE0CC;border-radius:99px;padding:5px 14px}
