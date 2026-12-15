@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
-<link rel="stylesheet" href="assets/site.css">
-<script>document.documentElement.classList.add('js')</script>
-<script src="assets/site.js" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=20261215d">
+<script>document.documentElement.classList.add('js'); setTimeout(() => { if (!window.YM_SITE) document.documentElement.classList.remove('js'); }, 4000)</script>
+<script src="assets/site.js?v=20261215c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -68,7 +68,7 @@
         <a class="cta" href="https://yomieru.com/uiux"><span class="cta-t">UI/UX診断を<br>依頼する</span></a>
         <a class="cta" href="https://yomieru.com/aio"><span class="cta-t">AIO診断を<br>依頼する</span></a>
       </div>
-      <p class="formnote">アカウントを作ればすぐに依頼できます。サイトのURLは依頼フォームで入力します。</p>
+      <p class="formnote">アカウントを作り、2段階認証の設定と月額プランのお支払い（カード）が済むと、すぐに依頼できます。サイトのURLは依頼フォームで入力します。</p>
     </div>
 
     <div class="fv-visual fv-a6" aria-label="診断レポートのイメージ（架空サイトの診断結果）" role="img">
@@ -178,7 +178,7 @@
     </div>
     <div class="panel" id="panel-aio" role="tabpanel" aria-labelledby="tab-aio" hidden>
       <div class="feat"><div class="feat-txt"><span class="mono">AIO — 1</span><h3>総合スコアと原因の内訳</h3><p>クローラビリティ、リーダビリティ、正確性など7つの領域に分けて点数にし、課題に優先順位を付けます。</p></div><figure class="frame"><img src="assets/img/A-01_aio_summary.webp" alt="AIO診断の総合スコアと領域別スコア" width="1600" height="1111" loading="lazy"></figure></div>
-      <div class="feat"><div class="feat-txt"><span class="mono">AIO — 2</span><h3>AIのクローラが届くか</h3><p>AIのクローラごとに robots.txt の許可を確かめ、ページごとに読まれやすさを点検します。</p></div><figure class="frame"><img src="assets/img/A-03_aio_reach.webp" alt="AIのクローラごとの許可の表" width="1600" height="1111" loading="lazy"></figure></div>
+      <div class="feat"><div class="feat-txt"><span class="mono">AIO — 2</span><h3>AIのクローラが届くか</h3><p>AIのクローラごとに robots.txt の許可を確かめ、ページごとに読まれやすさを点検します。</p></div><figure class="frame"><img src="assets/img/A-03_aio_reach.webp?v=20261215" alt="ページごとの読まれやすさ（JavaScriptなしで読める内容の比較）" width="1600" height="1111" loading="lazy"></figure></div>
       <div class="feat"><div class="feat-txt"><span class="mono">AIO — 3</span><h3>AIの回答を会社ごと・質問ごとに</h3><p>どの質問で名前が挙がったか、競合はどうか、よく引用された情報源はどこか。よく使われるAIへの質問を再現して回答を集め、測り方もレポートに明記します。</p><p class="demo-note">画面は架空の会社とデータによる例です。</p></div><figure class="frame"><img src="assets/img/A-02_aio_answers.webp" alt="AIの回答を会社ごと・質問ごとにまとめた画面（架空の会社とデータによる例）" width="1600" height="1111" loading="lazy"></figure></div>
     </div>
     <p class="center rv"><a class="btn btn-ghost" href="#sample">サンプルレポートを開く</a></p>
@@ -193,7 +193,17 @@
     <p class="lead rv">月額のプランに申し込むと、毎月クレジットが届きます。AIO診断やUI/UX診断を依頼するたびに、届いたクレジットを使います。</p>
 
     <h3 class="price-h rv">月額プラン</h3>
-    <div class="plans plans-3">
+    <div class="plans plans-3 plans-5">
+      <article class="plan rv">
+        <h3>スターター</h3><p class="plan-catch">まず気軽に試してみる</p>
+        <p class="yen">月 <b>$10</b><span class="tax">（税別）</span></p><p class="grant">毎月 <b>5</b> クレジット</p>
+        <ul class="ck">
+          <li>毎月 <b>UI/UX診断1画面</b>分</li>
+          <li>気になる1画面から、お試しに</li>
+        </ul>
+        <p class="plan-for"><b>こんな方におすすめ</b>まずは気軽に診断を試してみたい方に。トップページや問い合わせフォームなど、気になる1画面から始められます。AIO診断（1回30クレジット）には、追加購入かほかのプランが必要です。</p>
+        <a class="btn btn-ghost-w btn-wide" href="https://yomieru.com/signup?plan=starter">スターターで申し込む</a>
+      </article>
       <article class="plan rv">
         <h3>ライト</h3><p class="plan-catch">小さく始めて、ためて使う</p>
         <p class="yen">月 <b>$60</b><span class="tax">（税別）</span></p><p class="grant">毎月 <b>15</b> クレジット</p>
@@ -201,7 +211,7 @@
           <li>UI/UX診断なら毎月3画面分</li>
           <li>2か月ためるとAIO診断1回分</li>
         </ul>
-        <p class="plan-for"><b>こんな方におすすめ</b>まずは1つの診断を試したい方や、問い合わせフォームなど気になる画面だけを定期的に確かめたい方に。</p>
+        <p class="plan-for"><b>こんな方におすすめ</b>気になる画面をいくつか定期的に確かめたい方や、クレジットをためてAIO診断も試したい方に。</p>
         <a class="btn btn-ghost-w btn-wide" href="https://yomieru.com/signup?plan=light">ライトで申し込む</a>
       </article>
       <article class="plan plan-main rv">
@@ -224,6 +234,12 @@
         </ul>
         <p class="plan-for"><b>こんな方におすすめ</b>AIからの集客と、サイトでの問い合わせ・注文の両方を伸ばしたい方に。改修を回しながら毎月効果を測るチーム向けです。</p>
         <a class="btn btn-ghost-w btn-wide" href="https://yomieru.com/signup?plan=pro">プロで申し込む</a>
+      </article>
+      <article class="plan plan-soon rv" aria-label="エンタープライズプラン（近日公開）">
+        <h3>エンタープライズ</h3><p class="plan-catch">組織でまとめて使う</p>
+        <p class="yen soon-yen">Coming soon</p>
+        <p class="plan-for"><b>こんな方におすすめ</b>大規模なサイトや複数のサイト・ブランドを、チームでまとめて診断したい企業向けのプランを準備しています。</p>
+        <span class="btn btn-ghost-w btn-wide is-off" aria-disabled="true">近日公開</span>
       </article>
     </div>
     <h3 class="use-h rv">診断ごとに使うクレジット</h3>
@@ -248,7 +264,7 @@
     <ol class="steps">
       <li class="rv"><figure class="frame"><img src="assets/img/A-08_request_form.webp" alt="依頼フォーム" width="1200" height="800" loading="lazy"></figure><p class="mono step-no">STEP 1</p><h3>プランに申し込んで依頼</h3><p>月額のプランに申し込み、解析したいページURLを入れるだけ（1分）。</p></li>
       <li class="rv"><figure class="frame"><img src="assets/img/A-09_status.webp" alt="進み具合の画面" width="1200" height="800" loading="lazy"></figure><p class="mono step-no">STEP 2</p><h3>yomieruが点検</h3><p>依頼内容に応じてクレジットを消費し、各種診断を実施します</p></li>
-      <li class="rv"><figure class="frame"><img src="assets/img/A-10_results.webp" alt="結果の一覧" width="1200" height="800" loading="lazy"></figure><p class="mono step-no">STEP 3</p><h3>レポートを受け取る</h3><p>診断レポートを提示。AIO 30分〜1時間、UI/UX 1〜2時間目処で診断完了。</p></li>
+      <li class="rv"><figure class="frame"><img src="assets/img/A-10_results.webp?v=20261215" alt="結果の一覧" width="1200" height="800" loading="lazy"></figure><p class="mono step-no">STEP 3</p><h3>レポートを受け取る</h3><p>診断レポートを提示。AIO 30分〜1時間、UI/UX 1〜2時間目処で診断完了。</p></li>
     </ol>
   </div>
 </section>
@@ -267,7 +283,7 @@
           <tr><th scope="row">課題の根拠</th><td>気づいたことがメモに残るだけで、社内で説明する材料になりにくい</td><td>スコアや数値が中心。どの画面のどこを直せばよいかは、自分で読み解く必要がある</td><td>報告書にまとまる。書き方や細かさは会社によって異なる</td><td class="me">課題ごとに、ページ・画面の場所・計測値と、どの評価で見つかったかを示す</td></tr>
           <tr><th scope="row">打ち手</th><td>直し方を自分で調べ、どれから直すかも自分で決める</td><td>一般的な改善の提案が出るものもあるが、内容はツールによって差がある</td><td>提案を受けられる。内容と費用は契約による</td><td class="me">課題ごとに2〜3の直し方と、直ったかの確かめ方を提示。すぐ直すものから順に整理</td></tr>
           <tr><th scope="row">始めるまで</th><td>すぐ始められるが、続けるには担当者の時間が要る</td><td>契約のあと、調べたい質問やキーワードを設定してから使う</td><td>打ち合わせ、見積もり、契約を経てから始まる</td><td class="me">月額プランに申し込み、解析したいページのURLを入れるだけ（1分）。AIOは30分〜1時間、UI/UXは1〜2時間が目処</td></tr>
-          <tr><th scope="row">費用の目安</th><td>外部への支払いはないが、担当者の作業時間がかかる</td><td>月 数千円〜10万円ほど（ツールと機能による）</td><td>1回 10万〜数十万円（調べる範囲による）</td><td class="me">月1万円〜（税別）。毎月届くクレジットで、AIO診断は1回30、UI/UX診断は1画面5</td></tr>
+          <tr><th scope="row">費用の目安</th><td>外部への支払いはないが、担当者の作業時間がかかる</td><td>月 数千円〜10万円ほど（ツールと機能による）</td><td>1回 10万〜数十万円（調べる範囲による）</td><td class="me">月$10〜（税別）。毎月届くクレジットで、AIO診断は1回30、UI/UX診断は1画面5</td></tr>
         </tbody>
       </table>
     </div>
@@ -299,15 +315,15 @@
     <p class="label rv"><span class="mono">09</span>よくある質問</p>
     <h2 id="faq-title" class="rv">よくある質問</h2>
     <div class="faq">
-      <details><summary>料金はどのようにかかりますか？</summary><p>月額のプランに申し込むと、毎月クレジットが届きます（ライト 月$60で15、スタンダード 月$200で50、プロ 月$350で100。金額は米ドル・税別）。診断を依頼するたびにクレジットを使い、AIO診断は1回30、UI/UX診断は1画面5クレジットです。</p></details>
+      <details><summary>料金はどのようにかかりますか？</summary><p>月額のプランに申し込むと、毎月クレジットが届きます（スターター 月$10で5、ライト 月$60で15、スタンダード 月$200で50、プロ 月$350で100。金額は米ドル・税別）。診断を依頼するたびにクレジットを使い、AIO診断は1回30、UI/UX診断は1画面5クレジットです。スタータープランの5クレジットではAIO診断は依頼できないため、追加購入（10クレジット $60）かほかのプランをお使いください。</p></details>
       <details><summary>1回だけ診断することはできますか？</summary><p>単発での申し込みはありません。最低契約期間はないので、月額に申し込んで1か月で解約することはできます。</p></details>
       <details><summary>UI/UX診断で見る画面の数は選べますか？</summary><p>依頼のときに1〜10画面から選べます。使うクレジットは1画面5で、10画面なら50です。選んだ数より診断できる画面が少なかったときは、その差のクレジットを戻します。</p></details>
       <details><summary>クレジットが足りないときや、余ったときは？</summary><p>足りないときは、契約中に限り10クレジット（$60・税別）単位で追加購入できます。余ったクレジットは付与日から6か月間有効で、翌月以降にためて使えます。古いクレジットから先に使います。</p></details>
-      <details><summary>プランの変更や解約はできますか？</summary><p>どちらも、ログイン後の「プランとお支払い」の画面からいつでもできます。プランの変更はすぐに切り替わり、上げたときは差額を日割りでお支払いいただき、残りの日数分のクレジットがすぐ届きます。解約すると次の更新日の前日まで使え、解約後も届いたクレジットは期限まで使えます。レポートもそのまま見られます。</p></details>
+      <details><summary>プランの変更や解約はできますか？</summary><p>どちらも、ログイン後の「プランとお支払い」の画面からいつでもできます。プランの変更はすぐに切り替わり、上げたときは差額を日割りでお支払いいただき、残りの日数分のクレジットがすぐ届きます。下げたときは返金や差し引きはなく、次の更新日から下げたプランの料金になります。解約すると次の更新日の前日まで使え、解約後も届いたクレジットは期限まで使えます。レポートもそのまま見られます。</p></details>
       <details><summary>診断にはどれくらい時間がかかりますか？</summary><p>依頼してから、AIO診断は30分〜1時間、UI/UX診断は1〜2時間が目処です。進み具合は結果の画面で確かめられます。</p></details>
       <details><summary>AIOとUI/UX、どちらから始めればよいですか？</summary><p>AIでの見え方を確かめたいなら AIO、問い合わせや注文が少ないなら UI/UX、AIからの来訪を問い合わせまでつなげたいなら両方がおすすめです（プロなら毎月両方を1回ずつ受けられます）。サンプルレポートで中身を比べてから決めることもできます。</p></details>
       <details><summary>どのAIで調べますか？</summary><p>よく使われるAIへの質問を再現して回答を集め、御社と競合の見え方を測ります。どのAIでどう測ったかは、レポートに明記します。</p></details>
-      <details><summary>アカウントは必要ですか？</summary><p>はい。診断の結果を御社だけが見られるように、アカウントを作っていただきます。会社名・お名前・メールアドレス・パスワードで作れます。</p></details>
+      <details><summary>アカウントは必要ですか？</summary><p>はい。診断の結果を御社だけが見られるように、アカウントを作っていただきます。会社名・お名前・メールアドレス・パスワードを入れ、2段階認証を設定し、月額プランのお支払い（クレジットカード）が済むと、登録が完了します。</p></details>
       <details><summary>サイトに負荷はかかりませんか？</summary><p>見るページを最大10ページに絞って間隔を空け、yomieruBot と名乗って公開ページだけを見ます。robots.txt で拒否されたページは見ません。ログイン、フォームの送信、注文、会員登録はしません。</p></details>
       <details><summary>診断できないサイトはありますか？</summary><p>公開されていないサイトや、ログインが必要なページは通常の依頼では診断できません。ボットを拒否しているサイトは、拒否されていること自体を所見としてお伝えします。現在は PC 表示での診断です。こちらの都合で診断できなかったときはクレジットを戻します（現金での払い戻しはしません）。</p></details>
       <details><summary>ログインが必要なWebアプリも診断できますか？</summary><p>ログインが必要なWebアプリ等の診断実施をご希望の場合は、別途<a href="#contact">お問い合わせフォーム</a>にてご依頼ください。</p></details>
@@ -333,7 +349,7 @@
     <p class="label rv"><span class="mono">10</span>お問い合わせ</p>
     <h2 id="contact-title" class="rv">お問い合わせ</h2>
     <p class="lead rv">料金やプラン、診断の内容、改修のご相談など、お気軽にお問い合わせください。内容を確かめて、メールでご連絡します。</p>
-    <form class="cform rv" data-contact novalidate>
+    <form class="cform rv" data-contact method="post" novalidate>
       <div class="cf-grid">
         <div class="cf"><label for="cf-company">会社名<span class="req">必須</span></label><input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="100" required placeholder="例：株式会社サンプル精機…"><p class="cf-err" id="cf-company-err" aria-live="polite"></p></div>
         <div class="cf"><label for="cf-name">お名前<span class="req">必須</span></label><input id="cf-name" name="name" type="text" autocomplete="name" maxlength="60" required placeholder="例：山田 太郎…"><p class="cf-err" id="cf-name-err" aria-live="polite"></p></div>

@@ -1,3 +1,4 @@
+window.YM_SITE = true;   // 読み込めた印（読み込めないときは、index.html の小さな script が隠していた部分を見せる）
 // yomieru LP の動き（依存なし）
 (() => {
   // 申し込み・規約・お問い合わせの行き先は依頼アプリ（https://yomieru.com）。
@@ -8,6 +9,39 @@
   if (LOCAL) document.querySelectorAll(`a[href^="${PROD}"]`).forEach((a) => { a.href = APP + a.getAttribute('href').slice(PROD.length); });
   const params = new URLSearchParams(location.search);
   const setParam = (k, v) => { const p = new URLSearchParams(location.search); p.set(k, v); history.replaceState(null, '', `${location.pathname}?${p}${location.hash}`); };
+
+  // ---- アクセス解析（Google アナリティクス 4）。依頼アプリ（yomieru.com）と同じ測定IDを使い、LP からアプリまでを同じ訪問者として数える。
+  // QRコードから来た人は、URLの utm_source（card・video・deck）で見分ける（Caddy の /q/… が付ける）。GA_ID が空のあいだ・手元（localhost）で開いたとき・計測から外したブラウザ（ym_notrack）では何も送らない
+  // このブラウザを計測から外すスイッチ（運営者のPC用）。cookie「ym_notrack=1」を yomieru.com 全体（LP も）で共有する
+  //   入れる：URLに ?notrack=1 を付けて開く（アプリに管理者でログインしても自動で入る）／外す：?notrack=0
+  //   cookie の期限は400日（ブラウザの上限）。開くたびに延ばす
+  const NT_DOMAIN = /(^|\.)yomieru\.com$/.test(location.hostname) ? '; domain=yomieru.com' : '';
+  const setNoTrack = (on) => { document.cookie = 'ym_notrack=' + (on ? '1; max-age=34560000' : '; max-age=0') + '; path=/; SameSite=Lax' + NT_DOMAIN + (location.protocol === 'https:' ? '; Secure' : ''); };
+  (() => { const q = new URLSearchParams(location.search), v = q.get('notrack');
+    if (v === '1' || v === '0') { setNoTrack(v === '1'); q.delete('notrack'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } })();
+  const NOTRACK = /(^|;\s*)ym_notrack=1/.test(document.cookie);
+  if (NOTRACK) setNoTrack(true);
+  const GA_ID = 'G-JFBNHZ3TMD';
+  const GA = !!GA_ID && !LOCAL && !NOTRACK;
+  if (GA) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+    const s = document.createElement('script'); s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`; document.head.appendChild(s);
+  }
+  const track = (name, p) => { if (GA) window.gtag('event', name, p); };
+  // アプリへ進むボタン・リンク（診断の依頼・新規登録・ログイン・サンプルレポート）を押したとき
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    let u; try { u = new URL(a.href); } catch (err) { return; }
+    if (u.origin !== new URL(APP).origin) return;
+    const p = u.pathname;
+    const cta = p === '/aio' ? 'diagnose_aio' : p === '/uiux' ? 'diagnose_uiux' : p === '/signup' ? 'signup' : p === '/login' ? 'login' : /\/viewer\//.test(p) ? 'sample_report' : '';
+    if (!cta) return;
+    const sec = a.closest('section[id], header, footer');
+    track('lp_cta_click', { cta, plan: u.searchParams.get('plan') || undefined, section: sec ? (sec.id || sec.tagName.toLowerCase()) : undefined, link_text: a.textContent.replace(/\s+/g, ' ').trim().slice(0, 40) });
+  });
 
   // ---- レポートのタブ（矢印キーでも切り替え）
   const tabs = [...document.querySelectorAll('[role=tab][data-tab]')];
@@ -87,7 +121,7 @@
       try {
         const r = await fetch(`${APP}/api/contact`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         const j = await r.json().catch(() => ({}));
-        if (r.ok) { cf.reset(); msg.textContent = '送信しました。内容を確かめて、メールでご連絡します。'; }
+        if (r.ok) { track('generate_lead', { form: 'contact', inquiry_kind: body.kind || undefined }); cf.reset(); msg.textContent = '送信しました。内容を確かめて、メールでご連絡します。'; }
         else { if (j.fields) showErr(j.fields); msg.textContent = j.error || '送信できませんでした。時間をおいてお試しください。'; msg.classList.add('ng'); }
       } catch (e) {
         msg.textContent = '送信できませんでした。通信の状態を確かめて、もう一度お試しください。'; msg.classList.add('ng');
